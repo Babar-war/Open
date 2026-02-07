@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SOMETHING SPECIAL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.container {
+  position: relative;
+}
+
+h1 {
+  font-size: 38px;
+  color: #b30059;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 26px;
+  color: #800040;
+}
+
+button {
+  padding: 14px 38px;
+  font-size: 22px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 15px;
+  background: #ff4d88;
+  color: white;
+}
+
+#no {
+  background: #ff99bb;
+  position: absolute;
+}
+
+/* TEDDY */
+.teddy {
+  font-size: 90px;
+  animation: bounce 2s infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* HEARTS */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 22px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="content"></div>
+
+<script>
+const step = new URLSearchParams(window.location.search).get("step") || "1";
+
+const content = document.getElementById("content");
+
+if (step === "1") {
+  content.innerHTML = `
+    <div class="teddy">🧸</div>
+    <h1>CAN I ASK YOU SOMETHING SPECIAL? 💗</h1>
+    <button onclick="openNext(2)">YES 😊</button>
+  `;
+}
+
+if (step === "2") {
+  content.innerHTML = `
+    <div class="teddy">🧸💞</div>
+    <h1>SUHA WILL YOU BE MY VALENTINE? ❤️</h1>
+    <button onclick="openNext(3)">YES 💘</button>
+    <button id="no" onmouseover="moveNo()">NO 😅</button>
+  `;
+}
+
+if (step === "3") {
+  content.innerHTML = `
+    <div class="teddy">🧸💖</div>
+    <h1>HURRAY ❤️</h1>
+    <p>SOME YES ARE REALLY SPECIAL</p>
+    <p>THIS ONE IS MINE 😗</p>
+  `;
+}
+
+// OPEN NEW TAB
+function openNext(n) {
+  window.open(window.location.pathname + "?step=" + n, "_blank");
+}
+
+// NO BUTTON RUNS
+function moveNo() {
+  const no = document.getElementById("no");
+  no.style.left = Math.random() * (window.innerWidth - 120) + "px";
+  no.style.top = Math.random() * (window.innerHeight - 120) + "px";
+}
+
+// FLOATING HEARTS
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
